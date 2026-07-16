@@ -1,9 +1,8 @@
-import { updateProduct } from "../Service/ProductService"
 import{ ProductContext } from "../Context/StateCompo"
 import { useContext } from "react";
 
 export const ProductTable= ()=>{
-    const {filtrerProducts,deletedProduct, reloadData, preparingUpdate, setVisibleForm} = useContext(ProductContext);
+    const {visibleForm, filtrerProducts,deletedProduct, reloadData, preparingUpdate, setVisibleForm} = useContext(ProductContext);
     return(
     <>
         <div className="contariner mt-5">
@@ -56,7 +55,9 @@ export const ProductTable= ()=>{
 
                     <button 
                     className="btn btn-primary"
-                    onClick={()=> setVisibleForm(true)}>create</button>
+                   
+                    onClick={()=> setVisibleForm(true)}
+                    >create</button>
                 </div>
             </div>
         </div>

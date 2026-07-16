@@ -38,7 +38,7 @@ export const useProduct = ()=>{
 
         const deletedProduct = async(id)=>{
             await deleteProduct(id);
-            setProducts(products.filter(p=> p.id !== id));
+            reloadData();
         }
 
         const preparingUpdate=(p,id)=>{

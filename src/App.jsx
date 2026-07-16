@@ -1,21 +1,18 @@
 import { useState } from 'react'
 import './App.css'
-import { ProductTable } from './Component/ProductTable'
-import { useProduct } from './Hooks/useProduct'
-import { FormProduct } from './Component/FormProduct'
-import SearchProduct from './Component/SearchProduct'
 import { StateCompo } from './Context/StateCompo'
-
+import { Route, Routes } from 'react-router-dom'
+import { ProductRoutes } from './Routes/ProductRoutes'
 
 function App() {
 
   return (
     <>
-      <StateCompo>
-          <SearchProduct/>
-          <FormProduct/>
-          <ProductTable/>
-      </StateCompo>
+  
+      <Routes>
+        <Route path='/*' element={<ProductRoutes/>}></Route>
+      </Routes>
+   
     </>
   )
 }
