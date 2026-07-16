@@ -1,8 +1,9 @@
 import { updateProduct } from "../Service/ProductService"
+import{ ProductContext } from "../Context/StateCompo"
+import { useContext } from "react";
 
-
-export const ProductTable= ({filtrerProducts,products, deletedProduct, reloadData, preparingUpdate, setVisibleForm})=>{
-
+export const ProductTable= ()=>{
+    const {filtrerProducts,deletedProduct, reloadData, preparingUpdate, setVisibleForm} = useContext(ProductContext);
     return(
     <>
         <div className="contariner mt-5">

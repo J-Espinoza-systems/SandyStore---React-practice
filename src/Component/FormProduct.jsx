@@ -1,6 +1,9 @@
-export const FormProduct= ({setFormData,
-        handleSubmit, idUpdate, formData})=>{
-    
+
+import { useContext } from "react"
+import { ProductContext } from "../Context/StateCompo"
+
+export const FormProduct= ()=>{
+    const {setFormData,handleSubmit, idUpdate, formData}= useContext(ProductContext);
     const handleChange= (e)=>{
         setFormData({
             ...formData,

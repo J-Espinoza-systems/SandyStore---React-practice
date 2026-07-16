@@ -1,6 +1,8 @@
-import React, { useState } from 'react'
+import React, { useContext, useState } from 'react'
+import { ProductContext } from '../Context/StateCompo';
+export default function SearchProduct() {
 
-export default function SearchProduct({handleSearch}) {
+    const {handleSearch}=useContext(ProductContext);
 
     const [searchItem, setSearchItem]= useState("");
 

@@ -49,6 +49,8 @@ export const useProduct = ()=>{
         }
 
         const handleSearch = async(name)=>{
+            console.log(products)
+            console.log(filtrerProducts)
             console.log(name)
             if(!name.trim()){
                 setFiltrerProducts(products);
