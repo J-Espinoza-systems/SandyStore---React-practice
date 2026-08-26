@@ -8,13 +8,18 @@ export const getProducts = async()=>{
 }
 
 export const getProductById= async(id)=>{
-    const response = await axios.get(`${BASE_URL}/id/${id}`);
+    const response = await axios.get(`${BASE_URL}/${id}`);
         return response.data;
 }
 export const getProductByName= async (name)=>{
     const response = await axios.get(`${BASE_URL}/name/${name}`);
         return response.data;
 }
+
+export const getProductByAllName= async (name)=>{
+    const response = await axios.get(`${BASE_URL}/allName/${name}`);
+        return response.data;
+    }
 export const createProduct= async (product)=>{
     const response= await axios.post(BASE_URL,product);
         return response.data;

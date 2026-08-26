@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react"
-import { getProducts, getProductById, createProduct, updateProduct, deleteProduct, getProductByName } from "../Service/ProductService"
+import { getProducts, getProductById, createProduct, updateProduct, deleteProduct, getProductByAllName } from "../Service/ProductService"
 
 
 export const useProduct = ()=>{
@@ -18,7 +18,7 @@ export const useProduct = ()=>{
         const[formData, setFormData]=  useState(DATA_INITIAL);
         const[idUpdate, setIdUpdate]= useState(null);
         const[visibleForm, setVisibleForm]= useState(false);
-
+        const[errors, setErrors]= useState({})
         
         useEffect(()=>{
             const getData = async ()=>{
@@ -47,11 +47,14 @@ export const useProduct = ()=>{
             setVisibleForm(true);
             
         }
+        const handleCancel= ()=>{
+            setFormData(DATA_INITIAL),
+            setIdUpdate(null),
+            setVisibleForm(false),
+            setErrors({})
+        }
 
         const handleSearch = async(name)=>{
-            console.log(products)
-            console.log(filtrerProducts)
-            console.log(name)
             if(!name.trim()){
                 setFiltrerProducts(products);
                 return;
@@ -63,12 +66,11 @@ export const useProduct = ()=>{
                     const resultSearch= await getProductById(name);
                     setFiltrerProducts(Array.isArray(resultSearch)? resultSearch:[resultSearch]);
                 }else{
-                const resultSearch= await getProductByName(name);
-                    setFiltrerProducts(Array.isArray(resultSearch)? resultSearch: [resultSearch]);
+                const resultSearch= await getProductByAllName(name);
+                    setFiltrerProducts(resultSearch);
                 }
             } catch (error) {
                 setFiltrerProducts([]);
-                console.log("el producto no existe")
             }
         }
         
@@ -81,14 +83,19 @@ export const useProduct = ()=>{
                     }else{
                         await createProduct(formData);
                     }
-                } catch (error) {
-                    console.error(error);
-                }finally{
-                    setFormData(DATA_INITIAL);
-                    setIdUpdate(null);
-                    setVisibleForm(false)
+                    handleCancel();
                     reloadData();
+
+                } catch (error) {
+                    const data= error.response.data;
+                        if(typeof data == "string"){
+                            setErrors({general: data})
+                        }else{
+                            setErrors(data)
+                        }
                 }
+                    
+                
         }
         return{
             products,
@@ -96,7 +103,10 @@ export const useProduct = ()=>{
             idUpdate,
             visibleForm,
             filtrerProducts,
-
+            errors,
+            
+            handleCancel,
+            setErrors,
             setFormData,
             setVisibleForm,
             deletedProduct,
